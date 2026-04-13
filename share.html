@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Shared Prediction - House Price Predictor{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper" style="align-items: center; display: flex; justify-content: center; min-height: 50vh;">
+    <div class="glass-card result-card" style="width: 100%; max-width: 500px;">
+        <h2 style="text-align: center; margin-bottom: 2rem;">Shared Prediction</h2>
+        <div class="result-content active">
+            <div class="price-display" style="justify-content: center; margin-bottom: 2rem;">
+                <span class="currency">₹</span>
+                <span class="amount">{{ "{:,.2f}".format(record['price']) }}</span>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <span class="label">Area</span>
+                    <span class="value">{{ record['area'] }} Sq.Ft.</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Bedrooms</span>
+                    <span class="value">{{ record['bedrooms'] }}</span>
+                </div>
+                <div class="metric">
+                    <span class="label">Bathrooms</span>
+                    <span class="value">{{ record['bathrooms'] }}</span>
+                </div>
+                <div class="metric" style="margin-top: 1rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                    <span class="label">Predicted By</span>
+                    <span class="value neutral" style="color: var(--primary); font-weight: bold;">{{ record['username'] }}</span>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="{{ url_for('home') }}" class="btn-neon">Make Your Own Prediction</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

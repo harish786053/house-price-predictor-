@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}History - House Price Predictor{% endblock %}
+
+{% block content %}
+<div class="history-wrapper">
+    <div class="glass-card history-card">
+        <h2>Your Prediction History</h2>
+        
+        {% if records %}
+            <div class="table-responsive">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Area (Sq.Ft.)</th>
+                            <th>Bedrooms</th>
+                            <th>Bathrooms</th>
+                            <th>Predicted Price (₹)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                            <tr>
+                                <td>#{{ record['id'] }}</td>
+                                <td>{{ record['area'] }}</td>
+                                <td>{{ record['bedrooms'] }}</td>
+                                <td>{{ record['bathrooms'] }}</td>
+                                <td class="success fw-bold">{{ "{:,.2f}".format(record['price']) }}</td>
+                                <td>
+                                    <button class="btn-outline" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;" onclick="copyShareLink('{{ url_for('share', id=record['id'], _external=True) }}', this)">
+                                        Share
+                                    </button>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>You haven't made any predictions yet.</p>
+                <a href="{{ url_for('home') }}" class="btn-neon mt-4">Make a Prediction</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

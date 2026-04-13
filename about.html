@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}About - House Price Predictor{% endblock %}
+
+{% block content %}
+<div class="about-wrapper">
+    <div class="glass-card about-card">
+        <h2>About HousePredict AI</h2>
+        <div class="about-content">
+            <p>Welcome to HousePredict AI, your premium real estate valuation platform. We utilize advanced machine learning models, specifically trained on diverse housing datasets, to provide you with highly accurate property price predictions in real-time.</p>
+            
+            <h3>Our Technology Stack</h3>
+            <ul class="tech-stack-list">
+                <li><span class="highlight">Backend:</span> Python Flask for robust and scalable API endpoints.</li>
+                <li><span class="highlight">Machine Learning:</span> Scikit-Learn Linear Regression model trained for precise market estimation.</li>
+                <li><span class="highlight">Frontend:</span> Modern HTML/CSS with JS and responsive Glassmorphism UI.</li>
+                <li><span class="highlight">Database:</span> SQLite for secure user authentication and history tracking.</li>
+            </ul>
+            
+            <h3>How it works</h3>
+            <p>Simply enter the core metrics of a property—Total Area, Number of Bedrooms, and Bathrooms. Our AI processes these features against its trained model to generate an estimated market value within seconds.</p>
+            
+            <a href="{{ url_for('home') }}" class="btn-neon mt-4">Try it now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

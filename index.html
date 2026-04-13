@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - House Price Predictor{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <div class="header-section">
+        <h1>Predict Your Property's Value</h1>
+        <p>AI-powered real estate valuation accurate to the square foot.</p>
+    </div>
+
+    <div class="two-card-layout">
+        <!-- LEFT CARD -->
+        <div class="glass-card input-card">
+            <h2>Property Details</h2>
+            <form action="{{ url_for('predict') }}" method="POST" id="predictForm">
+                <div class="form-group">
+                    <label for="area">Area (Sq. Ft.)</label>
+                    <input type="number" id="area" name="area" placeholder="e.g. 1500" required value="{{ area if area else '' }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <input type="number" id="bedrooms" name="bedrooms" placeholder="e.g. 3" required value="{{ bedrooms if bedrooms else '' }}">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bathrooms">Bathrooms</label>
+                    <input type="number" id="bathrooms" name="bathrooms" placeholder="e.g. 2" required value="{{ bathrooms if bathrooms else '' }}">
+                </div>
+                
+                <button type="submit" class="btn-neon" id="predictBtn">
+                    <span class="btn-text">Predict Price</span>
+                    <div class="loader" style="display: none;"></div>
+                </button>
+            </form>
+        </div>
+
+        <!-- RIGHT CARD -->
+        <div class="glass-card result-card">
+            <h2>Prediction Result</h2>
+            {% if predicted_price %}
+                <div class="result-content active">
+                    <div class="price-display">
+                        <span class="currency">₹</span>
+                        <span class="amount">{{ "{:,.2f}".format(predicted_price) }}</span>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <span class="label">Confidence</span>
+                            <span class="value success">{{ confidence }}%</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">Market Trend</span>
+                            <span class="value trend">{{ trend }}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">Location</span>
+                            <span class="value neutral">Chennai</span>
+                        </div>
+                    </div>
+                    {% if prediction_id %}
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <button class="btn-outline w-100" onclick="copyShareLink('{{ url_for('share', id=prediction_id, _external=True) }}', this)">
+                            📋 Copy Share Link
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="result-placeholder">
+                    <div class="pulse-ring"></div>
+                    <p>Enter property details and click 'Predict Price' to see the AI valuation.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
